@@ -279,7 +279,7 @@ def main():
 
             m1, m2, m3, m4 = st.columns(4)
             m1.metric("Test Accuracy", f"{metrics['accuracy'] * 100:.2f}%")
-            m2.metric("CV Validation Acc", f"{metrics['champion_validation_accuracy_pct']:.2f}%")
+            m2.metric("CV Validation Accuracy", f"{metrics['champion_validation_accuracy_pct']:.2f}%")
             m3.metric("Test F1 Score", f"{metrics['f1']:.4f}")
             m4.metric("Predict Latency", f"{metrics['champion_prediction_time_ms']:.3f} ms")
 

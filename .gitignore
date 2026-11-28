@@ -1,0 +1,15 @@
+.venv/
+venv/
+myvenvi/
+__pycache__/
+*.py[cod]
+.env
+.vscode/
+.idea/
+.DS_Store
+mlruns/
+mlartifacts/
+mlflow.db
+models/*.pkl
+reports/*
+!reports/.gitkeep

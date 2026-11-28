@@ -1,0 +1,22 @@
+services:
+  bridge-condition-app:
+    build: .
+    image: bridge-condition-app:latest
+    container_name: bridge-condition-app
+    ports:
+      - "8501:8501"
+    environment:
+      STREAMLIT_SERVER_HEADLESS: "true"
+      DRIFT_WEBHOOK_URL: ${DRIFT_WEBHOOK_URL:-}
+    volumes:
+      - bridge-reports:/app/reports
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  bridge-reports:
