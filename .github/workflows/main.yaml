@@ -2,7 +2,7 @@ name: Bridge MLOps CI/CD
 
 on:
   push:
-    branches: [main]
+    branches: [main, bridge-mlops]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  PYTHON_VERSION: "3.11"
+  PYTHON_VERSION: "3.12"
   IMAGE_NAME: bridge-condition-app
   MIN_BALANCED_ACCURACY: "0.65"
 
