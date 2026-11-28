@@ -1,0 +1,63 @@
+stages:
+  data_ingestion:
+    cmd: python src/data_ingestion.py
+    deps:
+      - src/data_ingestion.py
+      - bridge_1.csv
+    outs:
+      - data/ingested/bridge.csv
+
+  data_preprocessing:
+    cmd: python src/data_preprocessing.py
+    deps:
+      - src/data_preprocessing.py
+      - data/ingested/bridge.csv
+    params:
+      - test_size
+      - random_state
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+
+  feature_engineering:
+    cmd: python src/feature_engineering.py
+    deps:
+      - src/feature_engineering.py
+      - data/processed/train.csv
+      - data/processed/test.csv
+    outs:
+      - data/processed/X_train.csv
+      - data/processed/X_test.csv
+      - data/processed/y_train.csv
+      - data/processed/y_test.csv
+
+  model_building:
+    cmd: python src/model_building.py
+    deps:
+      - src/model_building.py
+      - data/processed/X_train.csv
+      - data/processed/X_test.csv
+      - data/processed/y_train.csv
+      - data/processed/y_test.csv
+    params:
+      - random_state
+      - cv_folds
+      - n_trials
+      - experiment_name
+      - selection_metric
+    outs:
+      - models/bridge
+
+  model_evaluation:
+    cmd: python src/model_evaluation.py
+    deps:
+      - src/model_evaluation.py
+      - models/bridge/model_meta.json
+    metrics:
+      - reports/bridge_metrics.json:
+          cache: false
+    outs:
+      - reports/bridge_evaluation.json:
+          cache: false
+      - reports/bridge_model_comparison.csv:
+          cache: false

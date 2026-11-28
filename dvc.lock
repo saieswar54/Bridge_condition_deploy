@@ -1,0 +1,134 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: python src/data_ingestion.py
+    deps:
+    - path: bridge_1.csv
+      hash: md5
+      md5: 2490796d97be701cd9d2add04afc074b
+      size: 17412
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: 16b79568dfe87b8ee88f670746fa8a69
+      size: 1167
+    outs:
+    - path: data/ingested/bridge.csv
+      hash: md5
+      md5: 1522c31ea08603d018df44b04e9aa300
+      size: 17412
+  data_preprocessing:
+    cmd: python src/data_preprocessing.py
+    deps:
+    - path: data/ingested/bridge.csv
+      hash: md5
+      md5: 1522c31ea08603d018df44b04e9aa300
+      size: 17412
+    - path: src/data_preprocessing.py
+      hash: md5
+      md5: 3c41f734c1e524d9592d276340d5e254
+      size: 794
+    params:
+      params.yaml:
+        random_state: 42
+        test_size: 0.2
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 43da527bb25b366ed513c77f80a1bab9
+      size: 3543
+    - path: data/processed/train.csv
+      hash: md5
+      md5: a658b55e847318c9d139a43deccb60b1
+      size: 13948
+  feature_engineering:
+    cmd: python src/feature_engineering.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 43da527bb25b366ed513c77f80a1bab9
+      size: 3543
+    - path: data/processed/train.csv
+      hash: md5
+      md5: a658b55e847318c9d139a43deccb60b1
+      size: 13948
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: 060407c712367453c64751b8b4a27987
+      size: 796
+    outs:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: 8cab99abe5677690c76cb8b6341f3126
+      size: 3288
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: 92f72fec0ba77088f6a084615bb91382
+      size: 12985
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: 1c459e346ad334f1f5974cfa1a89a45f
+      size: 375
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 2a503514537fe4cb96928d029c52c3af
+      size: 1437
+  model_building:
+    cmd: python src/model_building.py
+    deps:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: 8cab99abe5677690c76cb8b6341f3126
+      size: 3288
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: 92f72fec0ba77088f6a084615bb91382
+      size: 12985
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: 1c459e346ad334f1f5974cfa1a89a45f
+      size: 375
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 2a503514537fe4cb96928d029c52c3af
+      size: 1437
+    - path: src/model_building.py
+      hash: md5
+      md5: c9add205f39a71e046c68a2b75cd31a4
+      size: 12717
+    params:
+      params.yaml:
+        cv_folds: 5
+        experiment_name: Bridge_Condition_DVC
+        n_trials: 20
+        random_state: 42
+        selection_metric: balanced_accuracy
+    outs:
+    - path: models/bridge
+      hash: md5
+      md5: f19c0085e90af6c6e8a884918cd49fb2.dir
+      size: 442835
+      nfiles: 7
+  model_evaluation:
+    cmd: python src/model_evaluation.py
+    deps:
+    - path: models/bridge/model_meta.json
+      hash: md5
+      md5: d5e90c8ab5e1c843412e6f1f11d4de4e
+      size: 5272
+    - path: src/model_evaluation.py
+      hash: md5
+      md5: 5f233c0e4376432a3eb2a766e17f5f98
+      size: 2191
+    outs:
+    - path: reports/bridge_evaluation.json
+      hash: md5
+      md5: 615aa38612bfbfb7cea532f4a393a293
+      size: 4855
+    - path: reports/bridge_metrics.json
+      hash: md5
+      md5: 6caf99306e20dd063af3646eef1b7123
+      size: 212
+    - path: reports/bridge_model_comparison.csv
+      hash: md5
+      md5: ffda03469d0adf76ffbb9d730081ded7
+      size: 769

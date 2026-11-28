@@ -1,0 +1,52 @@
+{
+  "timestamp": "2026-11-28T15:21:23.735828+00:00",
+  "reference_samples": 592,
+  "current_samples": 1,
+  "total_features": 4,
+  "drifted_features": 0,
+  "drift_share_pct": 0.0,
+  "dataset_drift_threshold_pct": 25.0,
+  "dataset_drift_detected": false,
+  "features": {
+    "age_of_bridge": {
+      "feature_type": "numeric",
+      "test_name": "Kolmogorov-Smirnov",
+      "statistic": 0.6402027027027027,
+      "p_value": 0.7217537942664422,
+      "drift_detected": false,
+      "reference_summary": "mean=48.9, median=49",
+      "current_summary": "mean=63, median=63",
+      "shift_summary": "mean shift=14.1"
+    },
+    "traffic_volume": {
+      "feature_type": "numeric",
+      "test_name": "Kolmogorov-Smirnov",
+      "statistic": 0.8108108108108109,
+      "p_value": 0.3811129848229345,
+      "drift_detected": false,
+      "reference_summary": "mean=2.48e+03, median=2.49e+03",
+      "current_summary": "mean=3.99e+03, median=3.99e+03",
+      "shift_summary": "mean shift=1.5e+03"
+    },
+    "material_type": {
+      "feature_type": "categorical",
+      "test_name": "Chi-Square",
+      "statistic": 0.9144452920662596,
+      "p_value": 0.3389376965950805,
+      "drift_detected": false,
+      "reference_summary": "Steel: 52%, Concrete: 48%",
+      "current_summary": "Steel: 100%",
+      "shift_summary": "most common: Steel \u2192 Steel"
+    },
+    "maintenance_level": {
+      "feature_type": "categorical",
+      "test_name": "Chi-Square",
+      "statistic": 1.8678841885363626,
+      "p_value": 0.3930014041304733,
+      "drift_detected": false,
+      "reference_summary": "Bi-Annual: 35%, No-Maintainance: 35%, Annual: 30%",
+      "current_summary": "No-Maintainance: 100%",
+      "shift_summary": "most common: Bi-Annual \u2192 No-Maintainance"
+    }
+  }
+}

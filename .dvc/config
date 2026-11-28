@@ -1,0 +1,5 @@
+[cache]
+    dir = .dvc/cache
+[core]
+    site_cache_dir = .dvc/site-cache
+    no_scm = true

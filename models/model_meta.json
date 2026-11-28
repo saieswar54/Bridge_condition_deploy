@@ -1,0 +1,184 @@
+{
+  "best_model": "RandomForest",
+  "target": "bridge_condition",
+  "label_map": {
+    "0": "Poor",
+    "1": "Good"
+  },
+  "num_cols": [
+    "age_of_bridge",
+    "traffic_volume"
+  ],
+  "cat_cols": [
+    "material_type",
+    "maintenance_level"
+  ],
+  "num_ranges": {
+    "age_of_bridge": {
+      "min": 1.0,
+      "max": 99.0,
+      "mean": 48.9375
+    },
+    "traffic_volume": {
+      "min": 51.0,
+      "max": 4994.0,
+      "mean": 2484.1216216216217
+    }
+  },
+  "categories": {
+    "material_type": [
+      "Concrete",
+      "Steel"
+    ],
+    "maintenance_level": [
+      "Annual",
+      "Bi-Annual",
+      "No-Maintainance"
+    ]
+  },
+  "results": {
+    "LogisticRegression": {
+      "best_params": {
+        "scaler_type": "standard",
+        "penalty": "l1",
+        "C": 70.72114131472235,
+        "class_weight": null
+      },
+      "best_cv_accuracy": 0.8414557670772677,
+      "train_accuracy": 0.8477801268498943,
+      "test_accuracy": 0.8235294117647058,
+      "test_precision": 0.4666666666666667,
+      "test_recall": 0.35,
+      "test_f1": 0.4,
+      "opt_time": 11.193187713623047,
+      "fit_time": 0.044333696365356445,
+      "test_time": 0.00775599479675293,
+      "model_size_bytes": 3581,
+      "confusion_matrix": [
+        [
+          91,
+          8
+        ],
+        [
+          13,
+          7
+        ]
+      ]
+    },
+    "DecisionTree": {
+      "best_params": {
+        "scaler_type": "minmax",
+        "criterion": "log_loss",
+        "max_depth": 14,
+        "min_samples_split": 20,
+        "min_samples_leaf": 15,
+        "max_features": null
+      },
+      "best_cv_accuracy": 0.8668085106382979,
+      "train_accuracy": 0.8964059196617337,
+      "test_accuracy": 0.8571428571428571,
+      "test_precision": 0.56,
+      "test_recall": 0.7,
+      "test_f1": 0.6222222222222222,
+      "opt_time": 11.234014511108398,
+      "fit_time": 0.015178918838500977,
+      "test_time": 0.006987094879150391,
+      "model_size_bytes": 5611,
+      "confusion_matrix": [
+        [
+          88,
+          11
+        ],
+        [
+          6,
+          14
+        ]
+      ]
+    },
+    "RandomForest": {
+      "best_params": {
+        "scaler_type": "minmax",
+        "n_estimators": 300,
+        "criterion": "log_loss",
+        "max_depth": 4,
+        "min_samples_split": 8,
+        "min_samples_leaf": 10,
+        "max_features": null,
+        "bootstrap": true
+      },
+      "best_cv_accuracy": 0.8752295632698768,
+      "train_accuracy": 0.9027484143763214,
+      "test_accuracy": 0.8739495798319328,
+      "test_precision": 0.6,
+      "test_recall": 0.75,
+      "test_f1": 0.6666666666666666,
+      "opt_time": 133.99503660202026,
+      "fit_time": 1.0231773853302002,
+      "test_time": 0.15709137916564941,
+      "model_size_bytes": 376882,
+      "confusion_matrix": [
+        [
+          89,
+          10
+        ],
+        [
+          5,
+          15
+        ]
+      ]
+    },
+    "GaussianNB": {
+      "best_params": {
+        "scaler_type": "minmax",
+        "var_smoothing": 7.177141927992004e-06
+      },
+      "best_cv_accuracy": 0.8582082866741321,
+      "train_accuracy": 0.8625792811839323,
+      "test_accuracy": 0.8403361344537815,
+      "test_precision": 0.5333333333333333,
+      "test_recall": 0.4,
+      "test_f1": 0.45714285714285713,
+      "opt_time": 13.31918716430664,
+      "fit_time": 0.017838478088378906,
+      "test_time": 0.012962102890014648,
+      "model_size_bytes": 3801,
+      "confusion_matrix": [
+        [
+          92,
+          7
+        ],
+        [
+          12,
+          8
+        ]
+      ]
+    },
+    "SVM": {
+      "best_params": {
+        "scaler_type": "standard",
+        "kernel": "linear",
+        "C": 47.9275249690995
+      },
+      "best_cv_accuracy": 0.8435162374020158,
+      "train_accuracy": 0.8477801268498943,
+      "test_accuracy": 0.8235294117647058,
+      "test_precision": 0.4666666666666667,
+      "test_recall": 0.35,
+      "test_f1": 0.4,
+      "opt_time": 15.950798511505127,
+      "fit_time": 0.1539459228515625,
+      "test_time": 0.0076885223388671875,
+      "model_size_bytes": 16605,
+      "confusion_matrix": [
+        [
+          91,
+          8
+        ],
+        [
+          13,
+          7
+        ]
+      ]
+    }
+  }
+}

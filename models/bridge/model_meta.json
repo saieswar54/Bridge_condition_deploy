@@ -1,0 +1,203 @@
+{
+  "best_model": "DecisionTree",
+  "selection_metric": "balanced_accuracy",
+  "training_class_counts": {
+    "0": 392,
+    "1": 81
+  },
+  "target": "bridge_condition",
+  "label_map": {
+    "0": "Poor",
+    "1": "Good"
+  },
+  "num_cols": [
+    "age_of_bridge",
+    "traffic_volume"
+  ],
+  "cat_cols": [
+    "material_type",
+    "maintenance_level"
+  ],
+  "num_ranges": {
+    "age_of_bridge": {
+      "min": 1.0,
+      "max": 99.0,
+      "mean": 48.9375
+    },
+    "traffic_volume": {
+      "min": 51.0,
+      "max": 4994.0,
+      "mean": 2484.1216216216217
+    }
+  },
+  "categories": {
+    "material_type": [
+      "Concrete",
+      "Steel"
+    ],
+    "maintenance_level": [
+      "Annual",
+      "Bi-Annual",
+      "No-Maintainance"
+    ]
+  },
+  "results": {
+    "LogisticRegression": {
+      "best_params": {
+        "scaler_type": "minmax",
+        "penalty": "l2",
+        "C": 3.045895442487379,
+        "class_weight": "balanced"
+      },
+      "cv_balanced_accuracy": 0.807151636214369,
+      "train_accuracy": 0.7885835095137421,
+      "train_balanced_accuracy": 0.8038863693625599,
+      "test_accuracy": 0.7563025210084033,
+      "test_balanced_accuracy": 0.7936868686868687,
+      "test_precision": 0.3953488372093023,
+      "test_recall": 0.85,
+      "test_f1": 0.5396825396825397,
+      "opt_time": 27.932617902755737,
+      "fit_time": 0.023471832275390625,
+      "test_time": 0.012031793594360352,
+      "model_size_bytes": 3725,
+      "confusion_matrix": [
+        [
+          73,
+          26
+        ],
+        [
+          3,
+          17
+        ]
+      ]
+    },
+    "DecisionTree": {
+      "best_params": {
+        "scaler_type": "minmax",
+        "criterion": "log_loss",
+        "max_depth": 6,
+        "min_samples_split": 3,
+        "min_samples_leaf": 19,
+        "max_features": null,
+        "class_weight": "balanced"
+      },
+      "cv_balanced_accuracy": 0.9146036189548848,
+      "train_accuracy": 0.8668076109936576,
+      "train_balanced_accuracy": 0.9196428571428572,
+      "test_accuracy": 0.8487394957983193,
+      "test_balanced_accuracy": 0.9090909090909092,
+      "test_precision": 0.5263157894736842,
+      "test_recall": 1.0,
+      "test_f1": 0.6896551724137931,
+      "opt_time": 26.74854350090027,
+      "fit_time": 0.02809882164001465,
+      "test_time": 0.011368036270141602,
+      "model_size_bytes": 5291,
+      "confusion_matrix": [
+        [
+          81,
+          18
+        ],
+        [
+          0,
+          20
+        ]
+      ]
+    },
+    "RandomForest": {
+      "best_params": {
+        "scaler_type": "minmax",
+        "n_estimators": 400,
+        "criterion": "gini",
+        "max_depth": 3,
+        "min_samples_split": 18,
+        "min_samples_leaf": 13,
+        "max_features": null,
+        "bootstrap": true,
+        "class_weight": "balanced_subsample"
+      },
+      "cv_balanced_accuracy": 0.9146036189548848,
+      "train_accuracy": 0.8668076109936576,
+      "train_balanced_accuracy": 0.9196428571428572,
+      "test_accuracy": 0.8487394957983193,
+      "test_balanced_accuracy": 0.9090909090909092,
+      "test_precision": 0.5263157894736842,
+      "test_recall": 1.0,
+      "test_f1": 0.6896551724137931,
+      "opt_time": 178.09409260749817,
+      "fit_time": 1.7933406829833984,
+      "test_time": 0.16187691688537598,
+      "model_size_bytes": 402498,
+      "confusion_matrix": [
+        [
+          81,
+          18
+        ],
+        [
+          0,
+          20
+        ]
+      ]
+    },
+    "GaussianNB": {
+      "best_params": {
+        "scaler_type": "minmax",
+        "var_smoothing": 7.177141927992004e-06
+      },
+      "cv_balanced_accuracy": 0.7131200240563607,
+      "train_accuracy": 0.8625792811839323,
+      "train_balanced_accuracy": 0.7211986646510455,
+      "test_accuracy": 0.8403361344537815,
+      "test_balanced_accuracy": 0.6646464646464647,
+      "test_precision": 0.5333333333333333,
+      "test_recall": 0.4,
+      "test_f1": 0.45714285714285713,
+      "opt_time": 23.86158323287964,
+      "fit_time": 0.021715641021728516,
+      "test_time": 0.010544061660766602,
+      "model_size_bytes": 3801,
+      "confusion_matrix": [
+        [
+          92,
+          7
+        ],
+        [
+          12,
+          8
+        ]
+      ]
+    },
+    "SVM": {
+      "best_params": {
+        "scaler_type": "standard",
+        "kernel": "rbf",
+        "C": 49.083163107391094,
+        "gamma": 0.023990520062782163,
+        "class_weight": "balanced"
+      },
+      "cv_balanced_accuracy": 0.8772323729881435,
+      "train_accuracy": 0.8181818181818182,
+      "train_balanced_accuracy": 0.8854087931468884,
+      "test_accuracy": 0.7983193277310925,
+      "test_balanced_accuracy": 0.8787878787878788,
+      "test_precision": 0.45454545454545453,
+      "test_recall": 1.0,
+      "test_f1": 0.625,
+      "opt_time": 31.99456524848938,
+      "fit_time": 0.07243943214416504,
+      "test_time": 0.013550758361816406,
+      "model_size_bytes": 16957,
+      "confusion_matrix": [
+        [
+          75,
+          24
+        ],
+        [
+          0,
+          20
+        ]
+      ]
+    }
+  }
+}

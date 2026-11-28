@@ -1,0 +1,122 @@
+name: Bridge MLOps CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.11"
+  IMAGE_NAME: bridge-condition-app
+  MIN_BALANCED_ACCURACY: "0.65"
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install training dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run DVC bridge pipeline
+        run: python -m dvc repro
+
+      - name: Show metrics
+        run: python -m dvc metrics show
+
+      - name: Quality gate
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          metrics = json.load(open("reports/bridge_metrics.json", encoding="utf-8"))
+          champion = json.load(open("reports/bridge_evaluation.json", encoding="utf-8"))["champion"]
+          threshold = float(os.environ["MIN_BALANCED_ACCURACY"])
+          score = metrics["balanced_accuracy"]
+          print(f"Champion: {champion}")
+          print(f"Balanced test accuracy: {score:.4f} (minimum {threshold:.2f})")
+          if score < threshold:
+              sys.exit("QUALITY GATE FAILED: balanced test accuracy below minimum")
+          print("Quality gate passed")
+          PY
+
+      - name: Upload bridge model and reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: bridge-model-artifacts
+          path: |
+            models/bridge/**
+            data/processed/X_train.csv
+            reports/bridge_metrics.json
+            reports/bridge_evaluation.json
+            reports/bridge_model_comparison.csv
+          if-no-files-found: error
+
+  docker:
+    needs: train
+    runs-on: ubuntu-latest
+    env:
+      HAS_DOCKERHUB: ${{ secrets.DOCKERHUB_USERNAME != '' && secrets.DOCKERHUB_TOKEN != '' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download bridge artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: bridge-model-artifacts
+          path: artifacts
+
+      - name: Place bridge artifacts for Docker build
+        run: |
+          mkdir -p models/bridge data/processed reports
+          cp artifacts/models/bridge/* models/bridge/
+          cp artifacts/data/processed/X_train.csv data/processed/X_train.csv
+          cp artifacts/reports/bridge_* reports/
+
+      - name: Build image
+        run: docker build -t $IMAGE_NAME:latest .
+
+      - name: Smoke test the container
+        run: |
+          docker run -d --name bridge-app -p 8501:8501 $IMAGE_NAME:latest
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:8501/_stcore/health; then
+              echo; echo "App is healthy"; exit 0
+            fi
+            sleep 2
+          done
+          echo "App did not become healthy"; docker logs bridge-app; exit 1
+
+      - name: Log in to Docker Hub
+        if: github.event_name == 'push' && env.HAS_DOCKERHUB == 'true'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Push image
+        if: github.event_name == 'push' && env.HAS_DOCKERHUB == 'true'
+        run: |
+          IMAGE=${{ secrets.DOCKERHUB_USERNAME }}/$IMAGE_NAME
+          docker tag $IMAGE_NAME:latest $IMAGE:latest
+          docker tag $IMAGE_NAME:latest $IMAGE:${{ github.sha }}
+          docker push $IMAGE:latest
+          docker push $IMAGE:${{ github.sha }}
